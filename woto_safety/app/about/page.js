@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import {
@@ -21,7 +21,13 @@ import JourneyTree from "../components/about/JourneyTree";
 export default function AboutPage() {
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
+  const [isVideoLoading, setIsVideoLoading] = useState(true);
   const videoRef = useRef(null);
+  const videoLoadingTimeoutRef = useRef(null);
+
+  useEffect(() => {
+    return () => clearTimeout(videoLoadingTimeoutRef.current);
+  }, []);
 
   const togglePlay = () => {
     if (videoRef.current) {
@@ -114,12 +120,44 @@ export default function AboutPage() {
               playsInline
               className="w-full h-full object-cover cursor-pointer"
               onClick={togglePlay}
+              onLoadStart={() => setIsVideoLoading(true)}
+              onWaiting={() => {
+                clearTimeout(videoLoadingTimeoutRef.current);
+                videoLoadingTimeoutRef.current = setTimeout(() => {
+                  const video = videoRef.current;
+                  if (
+                    video &&
+                    !video.paused &&
+                    video.readyState < HTMLMediaElement.HAVE_FUTURE_DATA
+                  ) {
+                    setIsVideoLoading(true);
+                  }
+                }, 300);
+              }}
+              onCanPlay={() => {
+                clearTimeout(videoLoadingTimeoutRef.current);
+                setIsVideoLoading(false);
+              }}
+              onPlaying={() => {
+                clearTimeout(videoLoadingTimeoutRef.current);
+                setIsVideoLoading(false);
+              }}
             >
               <source
                 src="https://twb1nsdhwc0tqch8.public.blob.vercel-storage.com/IMG_9112.mp4"
                 type="video/mp4"
               />
             </video>
+
+            {isVideoLoading && (
+              <div
+                role="status"
+                aria-live="polite"
+                className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-black/50 text-white"
+              >
+                <div className="h-8 w-8 animate-spin rounded-full border-4 border-white/30 border-t-white" />
+              </div>
+            )}
 
             {/* Top Info Tag & Mute Badge */}
             <div className="absolute top-4 left-4 right-4 flex items-start justify-between z-20 pointer-events-none">
