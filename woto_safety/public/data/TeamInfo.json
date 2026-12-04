@@ -18,15 +18,6 @@
     "instagram": null
   },
   {
-    "id": "member-3",
-    "name": "Harsh Vardhan",
-    "role": "Hardware Lead",
-    "bio": "Hardware Lead at WOTO, focused on the development and integration of WOTO's safety hardware.",
-    "photo": "/Team_Images/Harsh_Vardhan.jpeg",
-    "linkedin": "https://www.linkedin.com/in/harsh-vardhan-goel-849699378",
-    "instagram": null
-  },
-  {
     "id": "member-4",
     "name": "Ayush Rawat",
     "role": "Website Developer",
@@ -34,15 +25,6 @@
     "photo": "/Team_Images/Ayush_Rawat.jpeg",
     "linkedin": "https://www.linkedin.com/in/ayush-rawat-745854326/",
     "instagram": "https://www.instagram.com/_ayushrf_/?hl=en"
-  },
-  {
-    "id": "member-5",
-    "name": "Yash Awasthi",
-    "role": "Media Head",
-    "bio": "Media Head at WOTO, responsible for managing the company's media presence and communications.",
-    "photo": "/Team_Images/Yash_Awasthi.jpeg",
-    "linkedin": "https://www.linkedin.com/in/yash-awasthi-23b9011b6/",
-    "instagram": null
   },
   {
     "id": "member-6",
